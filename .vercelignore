@@ -1,6 +1,7 @@
 .env*
 artifacts/
 tests/
-supabase/
+supabase/migrations/
+supabase/seed/
 docs/
 *.tsbuildinfo
