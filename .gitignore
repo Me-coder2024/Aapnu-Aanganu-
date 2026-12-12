@@ -34,3 +34,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local verification output
+/artifacts/
+/playwright-report/
+/test-results/
+
+/supabase/.temp/
+.env*
+!.env.example

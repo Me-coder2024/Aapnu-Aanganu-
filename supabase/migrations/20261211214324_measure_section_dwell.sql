@@ -1,0 +1,23 @@
+-- Actual visible section duration is separate from entry counts.
+create or replace function public.analytics_report(p_from timestamptz,p_to timestamptz) returns jsonb language sql stable security invoker set search_path='' as $$
+with s as(select * from public.sessions where started_at>=p_from and started_at<p_to),e as(select * from public.analytics_events where created_at>=p_from and created_at<p_to),v as(select distinct v.* from public.visitors v join s on s.visitor_id=v.id),prev as(select * from public.sessions where started_at>=p_from-(p_to-p_from) and started_at<p_from)
+select jsonb_build_object(
+'overview',(select jsonb_build_object('visitors',count(distinct visitor_id),'sessions',count(*),'pageviews',coalesce(sum(pageviews),0),'avg_duration',coalesce(round(avg(duration_seconds)),0),'bounce_rate',coalesce(round(100.0*count(*) filter(where pageviews<=1)/nullif(count(*),0),1),0),'conversion_rate',coalesce(round(100.0*count(*) filter(where converted)/nullif(count(*),0),1),0)) from s),
+'previous',(select jsonb_build_object('visitors',count(distinct visitor_id),'sessions',count(*),'pageviews',coalesce(sum(pageviews),0)) from prev),
+'returning',(select count(*) from v where is_returning),
+'daily',coalesce((select jsonb_agg(t order by "day") from(select (started_at at time zone 'Asia/Kolkata')::date as "day",count(distinct visitor_id) visitors,count(*) sessions from s group by 1)t),'[]'),
+'pages',coalesce((select jsonb_agg(t) from(select page_path,count(*) filter(where event_type='page_view') views,round(avg((metadata->>'time_on_page')::numeric) filter(where event_type='page_exit'),1) avg_time,count(*) filter(where event_type='page_exit') exits from e group by 1 order by views desc limit 30)t),'[]'),
+'entries',coalesce((select jsonb_agg(t) from(select landing_page,count(*) sessions from s group by 1 order by 2 desc limit 20)t),'[]'),
+'sections',coalesce((select jsonb_agg(t) from(select section_id,count(*) filter(where event_type='section_view') views,round(avg((metadata->>'dwell_seconds')::numeric) filter(where event_type='section_exit'),1) avg_dwell from e where event_type in ('section_view','section_exit') group by 1 order by 2 desc)t),'[]'),
+'scroll',coalesce((select jsonb_agg(t) from(select metadata->>'depth' depth,count(distinct session_id) sessions from e where event_type='scroll_depth' group by 1 order by 1)t),'[]'),
+'funnel',jsonb_build_object('cta', (select count(distinct session_id) from e where event_type='cta_click'),'started',(select count(distinct session_id) from e where event_type='booking_started'),'submitted',(select count(distinct session_id) from e where event_type='booking_submitted'),'whatsapp',(select count(distinct session_id) from e where event_type='whatsapp_redirect')),
+'contact',coalesce((select jsonb_agg(t) from(select event_type,count(*) events from e where event_type in('click_call','click_whatsapp','click_directions','enquiry_submitted','booking_submitted') group by 1)t),'[]'),
+'sources',coalesce((select jsonb_agg(t) from(select coalesce(utm_source,referrer,'direct') source,utm_medium medium,utm_campaign campaign,count(*) sessions from s group by 1,2,3 order by 4 desc limit 30)t),'[]'),
+'audience',coalesce((select jsonb_agg(t) from(select device_type,os,browser,language,country,city,count(*) visitors from v group by 1,2,3,4,5,6 order by 7 desc limit 50)t),'[]'),
+'heatmap',coalesce((select jsonb_agg(t) from(select extract(dow from started_at at time zone 'Asia/Kolkata') as "day",extract(hour from started_at at time zone 'Asia/Kolkata') as "hour",count(*) sessions from s group by 1,2)t),'[]'),
+'contacts',coalesce((select jsonb_agg(t) from(select s.id session_id,s.visitor_id,s.landing_page,s.pageviews,coalesce(s.utm_source,s.referrer,'direct') source,min(e.created_at) contacted_at,round(extract(epoch from min(e.created_at)-s.started_at)) time_to_convert from s join e on e.session_id=s.id where e.event_type in('click_call','click_whatsapp','booking_submitted','enquiry_submitted') group by s.id,s.visitor_id,s.landing_page,s.pageviews,s.utm_source,s.referrer,s.started_at order by contacted_at desc limit 50)t),'[]'),
+'active',(select count(distinct visitor_id) from public.analytics_events where created_at>now()-interval '5 minutes'),
+'live',coalesce((select jsonb_agg(t) from(select event_type,page_path,created_at,session_id from public.analytics_events where created_at>now()-interval '5 minutes' order by created_at desc limit 20)t),'[]')
+) $$;
+revoke all on function public.analytics_report(timestamptz,timestamptz) from public,anon;
+grant execute on function public.analytics_report(timestamptz,timestamptz) to authenticated,service_role;

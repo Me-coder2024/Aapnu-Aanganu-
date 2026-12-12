@@ -1,101 +1,356 @@
 import Image from "next/image";
-
-export default function Home() {
+import Link from "next/link";
+import { Brand, Illustration } from "@/components/Illustration";
+import { Highlights, Spaces } from "@/components/HomeInteractive";
+import { getPublicData } from "@/lib/content";
+import { cloudImage, samplePhotos, gardenPhoto } from "@/lib/media";
+export default async function Home() {
+  const data = await getPublicData();
+  const food = data.gallery.filter((x) => x.category === "food");
+  const photo = (i: number) =>
+    food[i]?.url || samplePhotos[i % samplePhotos.length];
+  const block = (slug: string, title: string, body: string) =>
+    data.blocks.find((x) => x.slug === slug) || {
+      title_en: title,
+      body_en: body,
+    };
+  const farm = block(
+    "farm",
+    "From the farm,\nto your plate.",
+    "Good food begins long before it reaches the kitchen. With seasonal vegetables, honest ingredients, and recipes that feel like home. Here in Veniyapura, we bring a little of our village to every plate.",
+  );
+  const hero = block(
+    "hero",
+    "Farm-fresh. Village-true.",
+    "Dine · Relax · Reconnect with Nature",
+  );
+  const foodCopy = block(
+    "food",
+    "Our food.",
+    "A thali full of tradition. Fresh shaak, soft rotlis, comforting dal, and a generous helping of Gujarati hospitality.",
+  );
+  const spaceCopy = block(
+    "spaces",
+    "Room to reconnect.",
+    "Long conversations. Unhurried meals. A place to bring everyone together, from family Sundays to your next big celebration.",
+  );
+  const bookingCopy = block(
+    "booking-cta",
+    "Bring your people.",
+    "A family day out, a team lunch, a celebration. Let’s make a little room for you.",
+  );
+  const about = block(
+    "about",
+    "A little village.\nA lot of heart.",
+    "Aapnu Aanganu means “our courtyard.” A place where the table is always a little bigger, the buttermilk is always a little cooler, and there’s always room for one more.",
+  );
+  const slow = block(
+    "low-slow",
+    "Good things\ntake their time.",
+    "Rotlis off the flame. Shaak simmering slowly. The familiar fragrance of a Gujarati kitchen. We keep things simple, seasonal, and full of the kind of care you can taste.",
+  );
+  const featured = data.menu.filter((x) => x.is_featured);
+  const spaceImages = data.gallery.filter((x) => x.category === "space");
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+    <main id="main-content">
+      <section id="hero" className="hero">
+        <div className="hero-pattern left">
+          {[
+            "wheat",
+            "flower",
+            "leaf",
+            "matka",
+            "wheat",
+            "leaf",
+            "flower",
+            "wheat",
+          ].map((k, i) => (
+            <Illustration key={i} kind={k} />
+          ))}
+        </div>
+        <div className="hero-emblem">
+          <svg className="circle-copy" viewBox="0 0 600 600" aria-hidden="true">
+            <defs>
+              <path id="topArc" d="M75 300a225 225 0 0 1 450 0" />
+              <path id="bottomArc" d="M45 305a255 255 0 0 0 510 0" />
+            </defs>
+            <text>
+              <textPath href="#topArc" startOffset="50%" textAnchor="middle">
+                ROOTED IN GUJARAT
+              </textPath>
+            </text>
+            <text className="lower">
+              <textPath href="#bottomArc" startOffset="50%" textAnchor="middle">
+                SERVED WITH LOVE
+              </textPath>
+            </text>
+          </svg>
+          <Illustration kind="cloud" className="hero-cloud cloud-one" />
+          <Illustration kind="cloud" className="hero-cloud cloud-two" />
+          <div className="emblem-middle">
+            <Illustration kind="thali" className="hero-thali" />
+            <h1>
+              <Brand />
+            </h1>
+            <p lang="gu">
+              {data.blocks.find((x) => x.slug === "hero")?.title_gu ||
+                "ખેતરની તાજગી, ગામડાનો અસલી સ્વાદ!"}
+            </p>
+            <span className="hero-subline">{hero.title_en}</span>
+          </div>
+          <span className="emblem-side side-left">
+            FRESH
+            <br />
+            FROM
+            <br />
+            THE FARM
+          </span>
+          <span className="emblem-side side-right">
+            CLOSE
+            <br />
+            TO
+            <br />
+            THE HEART
+          </span>
+        </div>
+        <div className="hero-pattern right">
+          {[
+            "flower",
+            "wheat",
+            "matka",
+            "leaf",
+            "leaf",
+            "wheat",
+            "wheat",
+            "flower",
+          ].map((k, i) => (
+            <Illustration key={i} kind={k} />
+          ))}
+        </div>
+        <div className="hero-bottom">
+          <span>GOOD FOOD. OPEN SKIES. YOUR PEOPLE.</span>
+          <a href="#farm" aria-label="Explore our courtyard">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+      </section>
+      <section id="farm" className="editorial wrap narrow">
+        <div className="farm-photo photo">
           <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src={photo(0)}
+            alt="A generous Indian meal with vegetables, breads and traditional accompaniments"
+            fill
+            priority
+            sizes="(max-width:768px) 90vw, 550px"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        </div>
+        <div className="editorial-copy">
+          <span className="eyebrow">A TASTE OF WHERE WE COME FROM</span>
+          <h2>{farm.title_en}</h2>
+          <p>{farm.body_en}</p>
+          <Link className="text-link" href="/about">
+            Meet our courtyard ↗
+          </Link>
+        </div>
+      </section>
+      <section id="about" className="about-section wrap narrow">
+        <div className="cow-scene">
+          <Illustration kind="cloud" className="cow-cloud" />
+          <Illustration kind="cow" className="cow" />
+          <div className="cow-caption">
+            <span className="hand-note">A slower kind of happy.</span>
+            <Illustration kind="flower" className="cow-flower" />
+          </div>
+        </div>
+        <div className="about-copy">
+          <span className="eyebrow">WELCOME TO AAPNU AANGANU</span>
+          <h2>{about.title_en}</h2>
+          <p>{about.body_en}</p>
+          <p>
+            Bring your family. Gather your friends. Leave the city’s hurry
+            behind. Settle into a meal, share a story, and stay a little longer.
+          </p>
+          <div className="callout">
+            <span>
+              COME AS YOU ARE.
+              <br />
+              SIT UNDER
+              <br />
+              THE TREE.
+            </span>
+            <Illustration kind="matka" />
+            <Illustration kind="leaf" />
+          </div>
+        </div>
+      </section>
+      <section id="food" className="food-section wrap">
+        <div className="section-intro">
+          <span className="eyebrow">SEASONAL. SIMPLE. SO SATISFYING.</span>
+          <h2>{foodCopy.title_en}</h2>
+          <p>{foodCopy.body_en}</p>
+          <Link className="text-link" href="/menu">
+            View full menu ↗
+          </Link>
+        </div>
+        <div className="food-collage">
+          {Array.from({ length: 6 }, (_, i) => (
+            <Link href="/menu" className={`food-tile tile-${i}`} key={i}>
+              <Image
+                src={photo(i)}
+                alt={
+                  food[i]?.alt_en ||
+                  [
+                    "Traditional thali",
+                    "Seasonal vegetarian curry",
+                    "Crisp Indian snacks",
+                    "Slow-cooked vegetables",
+                    "Freshly prepared meal",
+                    "Comforting Gujarati food",
+                  ][i]
+                }
+                fill
+                sizes="(max-width:600px) 45vw, 33vw"
+              />
+              <span>
+                {
+                  [
+                    "THE WHOLE THALI",
+                    "SEASONAL GOODNESS",
+                    "LITTLE BITES",
+                    "COOKED WITH CARE",
+                    "FRESH EVERY DAY",
+                    "A TASTE OF HOME",
+                  ][i]
+                }{" "}
+                ↗
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section id="low-slow" className="slow-section">
+        <div className="slow-copy">
+          <span className="eyebrow">SLOW-COOKED. VILLAGE STYLE.</span>
+          <h2>{slow.title_en}</h2>
+          <p>{slow.body_en}</p>
+          <Link href="/menu" className="text-link">
+            Something for everyone ↗
+          </Link>
+        </div>
+        <div className="slow-photo photo">
           <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+            src={photo(3)}
+            alt="A rich, slowly simmered vegetarian curry"
+            fill
+            sizes="(max-width:768px) 100vw, 60vw"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <Illustration kind="cloud" className="steam" />
+          <div className="peach-sticker">
+            <h3>
+              Our chulha
+              <br />
+              never rests.
+            </h3>
+            <p>
+              A little patience.
+              <br />A lot of flavour.
+            </p>
+            <Illustration kind="matka" />
+          </div>
+        </div>
+      </section>
+      <section id="highlights" className="highlights-section">
+        <div className="center-intro">
+          <span className="eyebrow">YOUR NEXT FAVOURITE</span>
+          <h2>What not to miss.</h2>
+          <p>
+            Come hungry. Here are a few
+            <br />
+            reasons to stay a little longer.
+          </p>
+          <Link href="/menu" className="text-link">
+            Explore the menu ↗
+          </Link>
+        </div>
+        <Highlights
+          items={
+            featured.length
+              ? featured.map((x, i) => ({
+                  id: x.id,
+                  name: x.name_en,
+                  image: x.image_public_id
+                    ? cloudImage(x.image_public_id, 700)
+                    : photo(i),
+                }))
+              : [
+                  "Gujarati Traditional Thali",
+                  "Seasonal Shaak",
+                  "Farm-Fresh Buttermilk",
+                  "Warm Rotli & Dal",
+                  "Local Refreshments",
+                ].map((name, i) => ({ id: String(i), name, image: photo(i) }))
+          }
+        />
+      </section>
+      <section id="spaces" className="spaces-section wrap">
+        <div className="section-intro">
+          <span className="eyebrow">LESS HURRY. MORE HAPPY.</span>
+          <h2>{spaceCopy.title_en}</h2>
+          <p>{spaceCopy.body_en}</p>
+          <Link href="/gallery" className="text-link">
+            Take a look around ↗
+          </Link>
+        </div>
+        <Spaces
+          items={
+            spaceImages.length
+              ? spaceImages.map((x) => ({
+                  name: x.alt_en || "Our courtyard",
+                  image: x.url,
+                }))
+              : [{ name: "Your next gathering", image: gardenPhoto }]
+          }
+        />
+      </section>
+      <section id="booking-cta" className="booking-band">
+        <Illustration kind="cloud" className="band-cloud first" />
+        <div className="wrap">
+          <div>
+            <span className="eyebrow">THE MORE, THE MERRIER</span>
+            <h2>{bookingCopy.title_en}</h2>
+            <p>{bookingCopy.body_en}</p>
+          </div>
+          <form action="/group-booking" className="mini-form">
+            <label>
+              Your name
+              <input
+                name="name"
+                placeholder="Full name"
+                autoComplete="name"
+                required
+              />
+            </label>
+            <label>
+              Phone number
+              <input
+                name="phone"
+                placeholder="+91"
+                type="tel"
+                autoComplete="tel"
+                required
+              />
+            </label>
+            <label>
+              A day to remember
+              <input name="date" type="date" required />
+            </label>
+            <button className="button" data-cta="home-mini-booking">
+              Book now ↗
+            </button>
+          </form>
+        </div>
+        <Illustration kind="cloud" className="band-cloud last" />
+      </section>
+    </main>
   );
 }
