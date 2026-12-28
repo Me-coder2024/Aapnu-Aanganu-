@@ -1,4 +1,5 @@
 "use client";
+import { packageLabel } from "@/lib/booking/packages";
 import { useState, useTransition, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { saveRecord } from "@/app/admin/actions";
@@ -6,7 +7,7 @@ import { Illustration } from "./Illustration";
 export type Row = Record<string, unknown> & { id: string };
 export function exportCsv(rows: Record<string, unknown>[], name: string) {
   if (!rows.length) return;
-  const columns = Object.keys(rows[0]);
+  const columns = Object.keys(rows[0]).filter((k) => k !== "menu_pref");
   const cell = (v: unknown) => {
     let s = typeof v === "object" ? JSON.stringify(v) : String(v ?? "");
     if (/^[=+@\-\t\r]/.test(s)) s = "'" + s;
@@ -207,7 +208,7 @@ export function AdminRecords({
                       >
                         {String(r.name)} · {String(r.guests)} guests
                         <br />
-                        {String(r.time_slot)} · {String(r.status)}
+                        {packageLabel(String(r.time_slot))} · {String(r.status)}
                       </button>
                     ))}
                 </div>
@@ -303,12 +304,24 @@ export function AdminRecords({
               {Object.entries(selected)
                 .filter(
                   ([k]) =>
-                    !["ip_hash", "visitor_id", "session_id", "id"].includes(k),
+                    ![
+                      "menu_pref",
+                      "ip_hash",
+                      "visitor_id",
+                      "session_id",
+                      "id",
+                    ].includes(k),
                 )
                 .map(([k, v]) => (
                   <div className="contents" key={k}>
-                    <dt>{k.replaceAll("_", " ")}</dt>
-                    <dd>{String(v ?? "—")}</dd>
+                    <dt>
+                      {k === "time_slot" ? "Package" : k.replaceAll("_", " ")}
+                    </dt>
+                    <dd>
+                      {k === "time_slot"
+                        ? packageLabel(String(v))
+                        : String(v ?? "—")}
+                    </dd>
                   </div>
                 ))}
             </dl>

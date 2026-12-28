@@ -100,7 +100,6 @@ export async function submitBooking(form: FormData): Promise<SubmitResult> {
       guests: data.guests,
       occasion: data.occasion,
       seating_pref: data.seating,
-      menu_pref: data.menuPref || null,
       notes: data.notes || null,
       source: "website",
       ip_hash: await ipHash(),

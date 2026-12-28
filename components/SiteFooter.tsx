@@ -23,12 +23,12 @@ export function SiteFooter({ info }: { info: SiteInfo }) {
           <div>
             <span className="eyebrow">Come on over</span>
             <Link href="/about">Our story</Link>
-            <Link href="/menu">Our menu</Link>
+            <Link href="/packages">Our packages</Link>
             <Link href="/gallery">A look around</Link>
           </div>
           <div>
             <span className="eyebrow">Make a plan</span>
-            <Link href="/group-booking">Group bookings</Link>
+            <Link href="/group-booking">Book a Package</Link>
             <Link href="/contact">Find us & contact</Link>
             <Link href="/privacy">Privacy policy</Link>
           </div>
@@ -66,7 +66,7 @@ export function SiteFooter({ info }: { info: SiteInfo }) {
         <a href={phoneHref(info.phones[0])}>Call ↗</a>
         <a href={`https://wa.me/${info.whatsapp}`}>WhatsApp ↗</a>
         <Link href="/group-booking" data-cta="mobile-booking">
-          Book a table ↗
+          Book a Package ↗
         </Link>
       </nav>
     </>

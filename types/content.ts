@@ -11,20 +11,6 @@ export type GalleryImage = {
   is_published: boolean;
   is_featured: boolean;
 };
-export type MenuItem = {
-  id: string;
-  category_id: string;
-  name_en: string;
-  name_gu: string;
-  description_en: string;
-  description_gu?: string;
-  price: number | null;
-  image_public_id: string | null;
-  is_veg: boolean;
-  is_featured: boolean;
-  is_available: boolean;
-  sort_order: number;
-};
 export type ContentBlock = {
   slug: string;
   title_en: string;
@@ -34,13 +20,6 @@ export type ContentBlock = {
 };
 export type PublicData = {
   gallery: GalleryImage[];
-  menu: MenuItem[];
-  categories: {
-    id: string;
-    name_en: string;
-    name_gu: string;
-    sort_order: number;
-  }[];
   blocks: ContentBlock[];
   settings: Record<string, unknown>;
   testimonials: { id: string; name: string; text: string; rating: number }[];

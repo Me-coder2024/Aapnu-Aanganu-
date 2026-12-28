@@ -48,7 +48,7 @@ export function Analytics() {
         }).catch(() => {});
     };
     add("page_view");
-    if (path === "/menu") add("menu_view");
+    if (path === "/packages") add("package_view");
     const listener = (e: Event) => {
       const d = (e as CustomEvent).detail;
       add(d.event_type, d.metadata);

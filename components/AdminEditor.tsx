@@ -41,31 +41,15 @@ const names: Record<string, string> = {
 export function AdminEditor({
   table,
   rows,
-  categories = [],
 }: {
   table: AdminTable;
   rows: Row[];
-  categories?: Row[];
 }) {
   const [editing, setEditing] = useState<Row | null | undefined>(undefined);
   const [message, setMessage] = useState("");
   const [pending, start] = useTransition();
   const router = useRouter();
   const keys: Record<string, string[]> = {
-    menu_items: [
-      "name_en",
-      "name_gu",
-      "description_en",
-      "description_gu",
-      "category_id",
-      "price",
-      "image_public_id",
-      "sort_order",
-      "is_veg",
-      "is_featured",
-      "is_available",
-    ],
-    menu_categories: ["name_en", "name_gu", "sort_order"],
     content_blocks: ["slug", "title_en", "title_gu", "body_en", "body_gu"],
     site_settings: ["key", "value"],
     testimonials: ["name", "text", "rating", "is_published"],
@@ -76,7 +60,7 @@ export function AdminEditor({
     type:
       key === "value"
         ? "json"
-        : key === "category_id" || key === "key"
+        : key === "key"
           ? "select"
           : key.startsWith("is_")
             ? "checkbox"
@@ -86,21 +70,19 @@ export function AdminEditor({
                 ? "textarea"
                 : undefined,
     options:
-      key === "category_id"
-        ? categories.map((c) => ({ value: c.id, label: String(c.name_en) }))
-        : key === "key"
-          ? [
-              "phones",
-              "address",
-              "timings",
-              "social",
-              "whatsapp",
-              "map_embed",
-              "hero",
-              "seo",
-              "booking",
-            ].map((s) => ({ value: s, label: s }))
-          : undefined,
+      key === "key"
+        ? [
+            "phones",
+            "address",
+            "timings",
+            "social",
+            "whatsapp",
+            "map_embed",
+            "hero",
+            "seo",
+            "booking",
+          ].map((s) => ({ value: s, label: s }))
+        : undefined,
   }));
   const title = table.replaceAll("_", " ");
   return (

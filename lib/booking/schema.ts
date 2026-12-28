@@ -61,7 +61,6 @@ export const makeBookingSchema = (
       .max(maxGuests, `For more than ${maxGuests} guests, please call us`),
     occasion: z.enum(OCCASIONS, { message: "Pick an occasion" }),
     seating: z.enum(SEATING, { message: "Pick a seating preference" }),
-    menuPref: z.enum(["unlimited-thali", "custom"]).optional(),
     notes: z.string().trim().max(500).optional(),
     // Honeypot: must stay empty. Bots tend to fill it in.
     website: z.string().max(0, "Invalid submission").optional(),

@@ -1,0 +1,44 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  max-width: 1160px;
+  margin: 42px auto 0;
+  text-align: center;
+}
+.cards article {
+  background: var(--peach);
+  color: var(--forest);
+  border-radius: clamp(26px, 4vw, 56px);
+  overflow: hidden;
+  padding-bottom: 36px;
+}
+.cards article:last-child {
+  background: var(--forest);
+  color: var(--cream);
+}
+.cards img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.cards h3 {
+  color: inherit;
+  font-size: clamp(32px, 4vw, 56px);
+  margin: 30px 0 8px;
+}
+.cards p {
+  font-size: clamp(17px, 1.6vw, 22px);
+  margin: 0 0 24px;
+  font-variant-numeric: tabular-nums;
+}
+.cards article a {
+  color: inherit;
+  border-color: currentColor;
+}
+@media (max-width: 720px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

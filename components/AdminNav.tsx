@@ -10,7 +10,7 @@ export function AdminNav({ owner }: { owner: boolean }) {
         "Bookings",
         "Enquiries",
         "Gallery",
-        "Menu",
+        "Packages",
         "Content",
         "Analytics",
         ...(owner ? ["Users"] : []),

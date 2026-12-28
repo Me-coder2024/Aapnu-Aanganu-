@@ -304,8 +304,7 @@ export function AdminGallery({ images }: { images: GalleryImage[] }) {
               Published
             </label>
             <p className="full text-xs break-all">
-              For menu images, use this public ID:{" "}
-              {editing.cloudinary_public_id}
+              Cloudinary public ID {editing.cloudinary_public_id}
             </p>
             <button className="button" disabled={pending}>
               Save photo

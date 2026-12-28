@@ -22,14 +22,13 @@ const labels = {
   guests: ["Number of guests", "મહેમાનોની સંખ્યા"],
   occasion: ["Occasion", "પ્રસંગ"],
   seating: ["Seating preference", "બેઠકની પસંદગી"],
-  menuPref: ["Menu preference", "મેનુની પસંદગી"],
   notes: ["Special requests", "ખાસ વિનંતી"],
 };
 export function BookingForm({
   prefill = {},
   rules = { min_guests: 10, max_guests: 150 },
 }: {
-  prefill?: { name?: string; phone?: string; date?: string };
+  prefill?: { name?: string; phone?: string; date?: string; package?: string };
   rules?: { min_guests: number; max_guests: number };
 }) {
   const [gu, setGu] = useState(false);
@@ -56,10 +55,9 @@ export function BookingForm({
       phone: prefill.phone || "",
       eventDate: prefill.date || "",
       guests: rules.min_guests,
-      timeSlot: "lunch",
+      timeSlot: prefill.package === "evening" ? "evening" : "lunch",
       occasion: "family",
       seating: "no-preference",
-      menuPref: "unlimited-thali",
     },
   });
   const open = (result: Extract<SubmitResult, { ok: true }>) => {
@@ -246,15 +244,6 @@ export function BookingForm({
                 {gu ? ["ખુલ્લી જગ્યા", "અંદર", "કોઈ પસંદગી નહીં"][i] : v}
               </option>
             ))}
-          </select>
-        </label>
-        <label className="full">
-          {label("menuPref")}
-          <select {...register("menuPref")}>
-            <option value="unlimited-thali">
-              {gu ? "અનલિમિટેડ ગુજરાતી થાળી" : "Unlimited Gujarati Thali"}
-            </option>
-            <option value="custom">{gu ? "ખાસ મેનુ" : "Custom menu"}</option>
           </select>
         </label>
         <label className="full">

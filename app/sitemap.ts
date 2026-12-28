@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
-    "/menu",
+    "/packages",
     "/gallery",
     "/about",
     "/contact",

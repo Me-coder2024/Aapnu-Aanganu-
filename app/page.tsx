@@ -2,9 +2,10 @@ import { TIME_SLOTS, packageLabel } from "@/lib/booking/packages";
 import Image from "next/image";
 import Link from "next/link";
 import { Brand, Illustration } from "@/components/Illustration";
-import { Highlights, Spaces } from "@/components/HomeInteractive";
+import { Packages } from "@/components/Packages";
+import { Spaces } from "@/components/HomeInteractive";
 import { getPublicData } from "@/lib/content";
-import { cloudImage, samplePhotos, gardenPhoto } from "@/lib/media";
+import { samplePhotos, gardenPhoto } from "@/lib/media";
 export default async function Home() {
   const data = await getPublicData();
   const food = data.gallery.filter((x) => x.category === "food");
@@ -54,7 +55,6 @@ export default async function Home() {
     "Good things\ntake their time.",
     "Rotlis off the flame. Shaak simmering slowly. The familiar fragrance of a Gujarati kitchen. We keep things simple, seasonal, and full of the kind of care you can taste.",
   );
-  const featured = data.menu.filter((x) => x.is_featured);
   const spaces = data.gallery.filter((x) => x.category === "space");
   const landscapes = spaces.filter(
     (x) => x.width && x.height && x.width >= 1.25 * x.height,
@@ -209,13 +209,13 @@ export default async function Home() {
           <span className="eyebrow">SEASONAL. SIMPLE. SO SATISFYING.</span>
           <h2>{foodCopy.title_en}</h2>
           <p>{foodCopy.body_en}</p>
-          <Link className="text-link" href="/menu">
-            View full menu ↗
+          <Link className="text-link" href="/packages">
+            View packages ↗
           </Link>
         </div>
         <div className="food-collage">
           {Array.from({ length: 6 }, (_, i) => (
-            <Link href="/menu" className={`food-tile tile-${i}`} key={i}>
+            <Link href="/packages" className={`food-tile tile-${i}`} key={i}>
               <Image
                 src={photo(i)}
                 style={{
@@ -257,8 +257,8 @@ export default async function Home() {
           <span className="eyebrow">SLOW-COOKED. VILLAGE STYLE.</span>
           <h2>{slow.title_en}</h2>
           <p>{slow.body_en}</p>
-          <Link href="/menu" className="text-link">
-            Something for everyone ↗
+          <Link href="/packages" className="text-link">
+            Choose a package ↗
           </Link>
         </div>
         <div className="slow-photo photo">
@@ -288,42 +288,12 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section id="highlights" className="highlights-section">
+      <section id="highlights" className="highlights-section wrap">
         <div className="center-intro">
-          <span className="eyebrow">YOUR NEXT FAVOURITE</span>
-          <h2>What not to miss.</h2>
-          <p>
-            Come hungry. Here are a few
-            <br />
-            reasons to stay a little longer.
-          </p>
-          <Link href="/menu" className="text-link">
-            Explore the menu ↗
-          </Link>
+          <span className="eyebrow">PLAN YOUR VISIT</span>
+          <h2>Choose your package.</h2>
         </div>
-        <Highlights
-          items={
-            featured.length
-              ? featured.map((x, i) => ({
-                  id: x.id,
-                  name: x.name_en,
-                  image: x.image_public_id
-                    ? cloudImage(x.image_public_id, 700)
-                    : samplePhotos[i % samplePhotos.length],
-                }))
-              : [
-                  "Gujarati Traditional Thali",
-                  "Seasonal Shaak",
-                  "Farm-Fresh Buttermilk",
-                  "Warm Rotli & Dal",
-                  "Local Refreshments",
-                ].map((name, i) => ({
-                  id: String(i),
-                  name,
-                  image: samplePhotos[i % samplePhotos.length],
-                }))
-          }
-        />
+        <Packages gallery={data.gallery} />
       </section>
       <section id="spaces" className="spaces-section wrap">
         <div className="section-intro">
@@ -383,7 +353,7 @@ export default async function Home() {
               <input name="date" type="date" required />
             </label>
             <button className="button" data-cta="home-mini-booking">
-              Book now ↗
+              Book a Package ↗
             </button>
           </form>
         </div>

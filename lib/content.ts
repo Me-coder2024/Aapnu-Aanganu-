@@ -6,8 +6,6 @@ export const getPublicData = unstable_cache(
   async (): Promise<PublicData> => {
     const empty: PublicData = {
       gallery: [],
-      menu: [],
-      categories: [],
       blocks: [],
       settings: {},
       testimonials: [],
@@ -24,12 +22,6 @@ export const getPublicData = unstable_cache(
         .select("*")
         .eq("is_published", true)
         .order("sort_order"),
-      db
-        .from("menu_items")
-        .select("*")
-        .eq("is_available", true)
-        .order("sort_order"),
-      db.from("menu_categories").select("*").order("sort_order"),
       db.from("content_blocks").select("*"),
       db.from("site_settings").select("key,value"),
       db
@@ -42,13 +34,11 @@ export const getPublicData = unstable_cache(
         console.error("Public content unavailable:", result.error.code);
     return {
       gallery: results[0].data || [],
-      menu: results[1].data || [],
-      categories: results[2].data || [],
-      blocks: results[3].data || [],
+      blocks: results[1].data || [],
       settings: Object.fromEntries(
-        (results[4].data || []).map((r) => [r.key, r.value]),
+        (results[2].data || []).map((r) => [r.key, r.value]),
       ),
-      testimonials: results[5].data || [],
+      testimonials: results[3].data || [],
     };
   },
   ["public-content"],

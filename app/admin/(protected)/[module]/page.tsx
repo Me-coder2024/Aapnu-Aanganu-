@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { TIME_SLOTS, packageLabel } from "@/lib/booking/packages";
+import { notFound, permanentRedirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { getReport } from "@/lib/admin-data";
 import { AdminRecords, type Row } from "@/components/AdminRecords";
@@ -13,13 +14,14 @@ export default async function Module({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   const { module: moduleName } = await params;
+  if (moduleName === "menu") permanentRedirect("/admin/packages");
   const searchParams = await searchPromise;
   if (
     ![
       "bookings",
       "enquiries",
       "gallery",
-      "menu",
+      "packages",
       "content",
       "analytics",
       "users",
@@ -74,21 +76,16 @@ export default async function Module({
       .order("sort_order");
     if (error) throw error;
     content = <AdminGallery images={data || []} />;
-  } else if (moduleName === "menu") {
-    const [items, cats] = await Promise.all([
-      db.from("menu_items").select("*").order("sort_order"),
-      db.from("menu_categories").select("*").order("sort_order"),
-    ]);
-    if (items.error || cats.error) throw new Error("Menu could not load");
+  } else if (moduleName === "packages") {
     content = (
-      <>
-        <AdminEditor table="menu_categories" rows={cats.data as Row[]} />
-        <AdminEditor
-          table="menu_items"
-          rows={items.data as Row[]}
-          categories={cats.data as Row[]}
-        />
-      </>
+      <div className="notice">
+        {TIME_SLOTS.map((slot) => (
+          <p key={slot}>{packageLabel(slot)}</p>
+        ))}
+        <a className="text-link" href="/packages">
+          View packages ↗
+        </a>
+      </div>
     );
   } else if (moduleName === "content") {
     const [blocks, settings, testimonials] = await Promise.all([
@@ -105,8 +102,8 @@ export default async function Module({
       <>
         <p className="notice mb-6">
           Edit English and Gujarati copy below. Booking settings use min_guests,
-          max_guests and blocked_dates. Photos and menu changes update the
-          public site after saving.
+          max_guests and blocked_dates. Photo changes update the public site
+          after saving.
         </p>
         <AdminEditor table="content_blocks" rows={blocks.data as Row[]} />
         <AdminEditor table="site_settings" rows={settings.data as Row[]} />

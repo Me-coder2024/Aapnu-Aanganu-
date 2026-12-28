@@ -3,7 +3,7 @@ const text = z.string().trim().max(5000);
 const name = z.string().trim().min(1).max(500);
 const bool = z.boolean();
 const sort = z.coerce.number().int().min(0).max(10000);
-const uuid = z.uuid().nullable().optional();
+
 export const schemas = {
   bookings: z.object({
     status: z.enum(["new", "contacted", "confirmed", "cancelled", "completed"]),
@@ -21,24 +21,6 @@ export const schemas = {
     sort_order: sort,
     is_published: bool,
     is_featured: bool,
-  }),
-  menu_categories: z.object({ name_en: name, name_gu: text, sort_order: sort }),
-  menu_items: z.object({
-    category_id: uuid,
-    name_en: name,
-    name_gu: text,
-    description_en: text,
-    description_gu: text.optional(),
-    price: z.coerce.number().min(0).max(100000).nullable(),
-    image_public_id: z
-      .string()
-      .regex(/^aapnu\/[\w\-/]+$/)
-      .nullable()
-      .optional(),
-    is_veg: bool,
-    is_featured: bool,
-    is_available: bool,
-    sort_order: sort,
   }),
   content_blocks: z.object({
     slug: z

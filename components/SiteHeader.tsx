@@ -21,14 +21,11 @@ export function SiteHeader({ info }: { info: SiteInfo }) {
       </div>
       <nav className="main-nav wrap" aria-label="Main navigation">
         <div className={`nav-links ${open ? "open" : ""}`}>
-          <Link href="/menu" onClick={() => setOpen(false)}>
-            Menu
+          <Link href="/packages" onClick={() => setOpen(false)}>
+            Packages
           </Link>
           <Link href="/gallery" onClick={() => setOpen(false)}>
             Gallery
-          </Link>
-          <Link href="/group-booking" onClick={() => setOpen(false)}>
-            Group booking
           </Link>
         </div>
         <Link className="nav-brand" href="/" aria-label="Aapnu Aanganu home">
@@ -39,16 +36,16 @@ export function SiteHeader({ info }: { info: SiteInfo }) {
             Call us ↗
           </a>
           <Link className="button" href="/group-booking" data-cta="nav-booking">
-            Book a table ↗
+            Book a Package ↗
           </Link>
         </div>
         <button
           className="mobile-menu button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          aria-label="Toggle menu"
+          aria-label="Toggle navigation"
         >
-          {open ? "Close" : "Menu"} ☰
+          {open ? "Close" : "Explore"} ☰
         </button>
       </nav>
     </header>
