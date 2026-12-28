@@ -8,6 +8,10 @@ import { cloudImage, samplePhotos, gardenPhoto } from "@/lib/media";
 export default async function Home() {
   const data = await getPublicData();
   const food = data.gallery.filter((x) => x.category === "food");
+  const farmImage =
+    data.gallery.find((x) => x.category === "farm" && x.is_featured) ??
+    data.gallery.find((x) => x.category === "farm");
+  const hearth = food.find((x) => x.is_featured);
   const photo = (i: number) =>
     food[i]?.url || samplePhotos[i % samplePhotos.length];
   const block = (slug: string, title: string, body: string) =>
@@ -51,7 +55,11 @@ export default async function Home() {
     "Rotlis off the flame. Shaak simmering slowly. The familiar fragrance of a Gujarati kitchen. We keep things simple, seasonal, and full of the kind of care you can taste.",
   );
   const featured = data.menu.filter((x) => x.is_featured);
-  const spaceImages = data.gallery.filter((x) => x.category === "space");
+  const spaces = data.gallery.filter((x) => x.category === "space");
+  const landscapes = spaces.filter(
+    (x) => x.width && x.height && x.width >= 1.25 * x.height,
+  );
+  const spaceImages = landscapes.length ? landscapes : spaces;
   return (
     <main id="main-content">
       <section id="hero" className="hero">
@@ -150,11 +158,8 @@ export default async function Home() {
       <section id="farm" className="editorial wrap narrow">
         <div className="farm-photo photo">
           <Image
-            src={photo(0)}
-            alt={
-              food[0]?.alt_en ||
-              "A generous Indian meal with vegetables, breads and traditional accompaniments"
-            }
+            src={farmImage?.url || gardenPhoto}
+            alt={farmImage?.alt_en || "Outdoor dining"}
             fill
             priority
             sizes="(max-width:768px) 90vw, 550px"
@@ -213,6 +218,10 @@ export default async function Home() {
             <Link href="/menu" className={`food-tile tile-${i}`} key={i}>
               <Image
                 src={photo(i)}
+                style={{
+                  objectPosition:
+                    food[i] && food[i] === hearth ? "50% 84%" : "center",
+                }}
                 alt={
                   food[i]?.alt_en ||
                   [
@@ -228,7 +237,7 @@ export default async function Home() {
                 sizes="(max-width:600px) 45vw, 33vw"
               />
               <span>
-                {
+                {food[i]?.alt_en ||
                   [
                     "THE WHOLE THALI",
                     "SEASONAL GOODNESS",
@@ -236,8 +245,7 @@ export default async function Home() {
                     "COOKED WITH CARE",
                     "FRESH EVERY DAY",
                     "A TASTE OF HOME",
-                  ][i]
-                }{" "}
+                  ][i]}{" "}
                 ↗
               </span>
             </Link>
@@ -255,8 +263,13 @@ export default async function Home() {
         </div>
         <div className="slow-photo photo">
           <Image
-            src={photo(3)}
-            alt={food[3]?.alt_en || "A rich, slowly simmered vegetarian curry"}
+            src={hearth?.url || photo(3)}
+            style={{ objectPosition: "50% 84%" }}
+            alt={
+              hearth?.alt_en ||
+              food[3]?.alt_en ||
+              "A rich, slowly simmered vegetarian curry"
+            }
             fill
             sizes="(max-width:768px) 100vw, 60vw"
           />
@@ -296,7 +309,7 @@ export default async function Home() {
                   name: x.name_en,
                   image: x.image_public_id
                     ? cloudImage(x.image_public_id, 700)
-                    : photo(i),
+                    : samplePhotos[i % samplePhotos.length],
                 }))
               : [
                   "Gujarati Traditional Thali",
@@ -304,7 +317,11 @@ export default async function Home() {
                   "Farm-Fresh Buttermilk",
                   "Warm Rotli & Dal",
                   "Local Refreshments",
-                ].map((name, i) => ({ id: String(i), name, image: photo(i) }))
+                ].map((name, i) => ({
+                  id: String(i),
+                  name,
+                  image: samplePhotos[i % samplePhotos.length],
+                }))
           }
         />
       </section>

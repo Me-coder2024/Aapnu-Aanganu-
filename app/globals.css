@@ -1393,7 +1393,8 @@ th {
     padding: 25px 0 70px;
   }
   .farm-photo {
-    height: 330px;
+    height: auto;
+    aspect-ratio: 4 / 3;
     border-radius: 45px;
   }
   .editorial-copy {
@@ -1486,7 +1487,7 @@ th {
   .slow-section {
     grid-template-columns: 1fr;
     gap: 50px;
-    margin: 75px 0 100px 35px;
+    margin: 75px 0 146px 35px;
   }
   .slow-copy {
     padding: 0 25px 0 0;
@@ -1505,6 +1506,7 @@ th {
   .peach-sticker {
     width: 190px;
     height: 190px;
+    bottom: -95px;
     left: -20px;
     padding: 32px 25px;
   }
@@ -1543,29 +1545,39 @@ th {
     padding-bottom: 80px;
   }
   .space-photo {
-    height: 400px;
-    border-radius: 45px;
+    height: auto;
+    border-radius: 32px;
+    background: #5b6648;
   }
   .space-photo > img {
-    border-radius: 45px;
+    position: relative !important;
+    display: block;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    border-radius: 32px 32px 0 0;
   }
   .space-label {
-    width: 78%;
-    padding: 30px 25px;
-    border-radius: 0 100% 0 45px;
+    position: static;
+    width: 100%;
+    padding: 20px 22px 26px;
+    border-radius: 0 0 32px 32px;
   }
   .space-label h3 {
-    font-size: 27px;
+    font-size: clamp(23px,5vw,30px);
+    margin: 6px 0 16px;
   }
   .space-label .eyebrow {
-    font-size: 6px;
+    font-size: 9px;
   }
   .space-controls {
     bottom: 15px;
-    right: 15px;
-    font-size: 9px;
-    gap: 8px;
+    right: 14px;
+    font-size: 10px;
+    padding: 0;
+    gap: 0;
   }
+  .space-controls button {width:44px;height:44px;}
+  .space-label .text-link {font-size:9px;}
   .space-cloud {
     width: 120px;
     top: -45px;
