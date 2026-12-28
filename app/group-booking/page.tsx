@@ -22,8 +22,8 @@ export default async function GroupBookingPage({
     <main id="main-content" className="container max-w-3xl py-16">
       <h1 className="text-5xl md:text-6xl">Planning a group outing?</h1>
       <p className="mt-4 max-w-prose">
-        Tell us the date, the time and the number of guests. We save the request
-        first, then open WhatsApp so you can confirm with our team.
+        Choose a Day or Evening package, a date and your group size. We save the
+        request first, then open WhatsApp so you can confirm with our team.
       </p>
       <div className="mt-10">
         <BookingForm

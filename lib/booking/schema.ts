@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const TIME_SLOTS = ["lunch", "evening", "dinner"] as const;
+import { TIME_SLOTS } from "./packages";
+export { TIME_SLOTS };
 export const OCCASIONS = [
   "family",
   "corporate",
@@ -52,7 +53,7 @@ export const makeBookingSchema = (
           d >= today
         );
       }, "Past dates cannot be booked"),
-    timeSlot: z.enum(TIME_SLOTS, { message: "Pick a time slot" }),
+    timeSlot: z.enum(TIME_SLOTS, { message: "Choose a package" }),
     guests: z.coerce
       .number({ message: "Enter the number of guests" })
       .int()

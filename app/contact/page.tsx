@@ -1,3 +1,4 @@
+import { packageHours } from "@/lib/booking/packages";
 import { siteInfo, phoneHref } from "@/lib/settings";
 import { ContactForm } from "@/components/ContactForm";
 import { getPublicData } from "@/lib/content";
@@ -28,10 +29,7 @@ export default async function Contact() {
               </a>
             ))}
           </p>
-          <p>
-            {timings?.text ||
-              "Please call to confirm today’s opening hours and table availability."}
-          </p>
+          <p>{timings?.text || packageHours}</p>
           <a
             className="button"
             href={info.mapUrl}

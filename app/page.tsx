@@ -1,3 +1,4 @@
+import { TIME_SLOTS, packageLabel } from "@/lib/booking/packages";
 import Image from "next/image";
 import Link from "next/link";
 import { Brand, Illustration } from "@/components/Illustration";
@@ -130,7 +131,19 @@ export default async function Home() {
         <div className="hero-bottom">
           <span>GOOD FOOD. OPEN SKIES. YOUR PEOPLE.</span>
           <a href="#farm" aria-label="Explore our courtyard">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+            <svg
+              aria-hidden="true"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 4v16m-6-6 6 6 6-6" />
+            </svg>
           </a>
         </div>
       </section>
@@ -138,7 +151,10 @@ export default async function Home() {
         <div className="farm-photo photo">
           <Image
             src={photo(0)}
-            alt="A generous Indian meal with vegetables, breads and traditional accompaniments"
+            alt={
+              food[0]?.alt_en ||
+              "A generous Indian meal with vegetables, breads and traditional accompaniments"
+            }
             fill
             priority
             sizes="(max-width:768px) 90vw, 550px"
@@ -240,7 +256,7 @@ export default async function Home() {
         <div className="slow-photo photo">
           <Image
             src={photo(3)}
-            alt="A rich, slowly simmered vegetarian curry"
+            alt={food[3]?.alt_en || "A rich, slowly simmered vegetarian curry"}
             fill
             sizes="(max-width:768px) 100vw, 60vw"
           />
@@ -319,6 +335,11 @@ export default async function Home() {
             <span className="eyebrow">THE MORE, THE MERRIER</span>
             <h2>{bookingCopy.title_en}</h2>
             <p>{bookingCopy.body_en}</p>
+            <div className="mt-4 font-bold">
+              {TIME_SLOTS.map((slot) => (
+                <div key={slot}>{packageLabel(slot)}</div>
+              ))}
+            </div>
           </div>
           <form action="/group-booking" className="mini-form">
             <label>

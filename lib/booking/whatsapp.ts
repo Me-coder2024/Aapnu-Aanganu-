@@ -1,3 +1,4 @@
+import { packageLabel } from "./packages";
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "918238070191";
 
@@ -22,7 +23,7 @@ export function buildBookingMessage(b: WhatsAppBookingSummary): string {
     `Name: ${b.name}`,
     `Phone: ${b.phone}`,
     `Date: ${b.date}`,
-    `Time: ${{ lunch: "Lunch (12–3)", evening: "Evening (4–7)", dinner: "Dinner (7–10)" }[b.slot] || b.slot}`,
+    `Package: ${packageLabel(b.slot)}`,
     `Guests: ${b.guests}`,
     `Occasion: ${b.occasion}`,
     `Seating: ${b.seating}`,

@@ -1,4 +1,5 @@
 "use client";
+import { TIME_SLOTS, packageLabel } from "@/lib/booking/packages";
 import { useState, useTransition, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,7 +18,7 @@ const labels = {
   phone: ["Phone (+91)", "ફોન (+91)"],
   email: ["Email", "ઈમેલ"],
   eventDate: ["Event date", "તારીખ"],
-  timeSlot: ["Time slot", "સમય"],
+  timeSlot: ["Package", "પેકેજ"],
   guests: ["Number of guests", "મહેમાનોની સંખ્યા"],
   occasion: ["Occasion", "પ્રસંગ"],
   seating: ["Seating preference", "બેઠકની પસંદગી"],
@@ -104,7 +105,8 @@ export function BookingForm({
         </p>
         <p>
           {success.whatsappSummary.guests} guests ·{" "}
-          {success.whatsappSummary.date} · {success.whatsappSummary.slot}
+          {success.whatsappSummary.date} ·{" "}
+          {packageLabel(success.whatsappSummary.slot, gu)}
         </p>
         <p>
           Your request is saved even if you don’t send the WhatsApp message. Our
@@ -203,9 +205,11 @@ export function BookingForm({
         <label>
           {label("timeSlot")} *
           <select {...register("timeSlot")}>
-            <option value="lunch">{gu ? "બપોર" : "Lunch"} (12–3)</option>
-            <option value="evening">{gu ? "સાંજ" : "Evening"} (4–7)</option>
-            <option value="dinner">{gu ? "રાત્રિ" : "Dinner"} (7–10)</option>
+            {TIME_SLOTS.map((slot) => (
+              <option key={slot} value={slot}>
+                {packageLabel(slot, gu)}
+              </option>
+            ))}
           </select>
           {err("timeSlot")}
         </label>

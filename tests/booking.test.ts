@@ -30,6 +30,7 @@ test("rejects bots, invalid phone numbers and out-of-range guest counts", () => 
   for (const patch of [
     { website: "spam" },
     { phone: "123" },
+    { timeSlot: "dinner" },
     { guests: "9" },
     { guests: "151" },
     { guests: "10.5" },
@@ -54,6 +55,6 @@ test("WhatsApp message retains Unicode and safely encodes special characters", (
   const url = new URL(buildWhatsAppUrl(message));
   assert.equal(url.hostname, "wa.me");
   assert.equal(url.searchParams.get("text"), message);
-  assert.match(message, /Lunch \(12–3\)/);
+  assert.match(message, /Day Package · 11:00 AM – 3:00 PM/);
   assert.match(message, /AA-2099-ABCDE12345/);
 });

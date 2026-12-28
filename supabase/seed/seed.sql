@@ -2,7 +2,7 @@
 insert into public.site_settings(key,value) values
  ('phones','["8238070191","9979850989"]'),
  ('address','{"text":"Veniyapura, Near Padra, Vadodara, Gujarat, India"}'),
- ('timings','{"text":"Please call to confirm today’s opening hours and availability."}'),
+ ('timings','{"text":"Day Package · 11:00 AM – 3:00 PM | Evening Package · 5:00 PM – 10:00 PM"}'),
  ('whatsapp','{"number":"918238070191"}'),
  ('booking','{"min_guests":10,"max_guests":150,"blocked_dates":[]}'),
  ('social','{}'),
