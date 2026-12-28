@@ -32,8 +32,7 @@ See `.env.example`.
 - `NEXT_PUBLIC_SUPABASE_URL`: project API URL.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: preferred public key; legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` is also supported.
 - `SUPABASE_SERVICE_ROLE_KEY`: server-only Supabase secret/service role key. Never use a `NEXT_PUBLIC_` prefix.
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: server upload signing and deletion.
-- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`: public image delivery name.
+- `CLOUDINARY_URL` uses `cloudinary://<your_api_key>:<your_api_secret>@dxecix6t9`. Set this server-only variable in .env.local and Vercel. Never use a NEXT_PUBLIC_ prefix.
 - `NEXT_PUBLIC_SITE_URL`: canonical HTTPS production URL. Used by metadata, sitemap and canonical URLs.
 - `NEXT_PUBLIC_WHATSAPP_NUMBER`: initial WhatsApp default. The admin `whatsapp` setting takes precedence for booking handoffs.
 - `ANALYTICS_SALT`: random server-only secret. Generate with `openssl rand -hex 32`. Required for hashing, atomic rate limits and signed booking handoff acknowledgements.
